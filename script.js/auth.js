@@ -69,71 +69,58 @@
 //     }
 //   });
 // }
-// Handle login
+// === Handle Signup ===
+const signupForm = document.getElementById("signupForm");
+if (signupForm) {
+  signupForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inputs = signupForm.querySelectorAll("input");
+    const fullName = inputs[0].value.trim();
+    const email = inputs[1].value.trim();
+    const password = inputs[2].value.trim();
+    const confirmPassword = inputs[3].value.trim();
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    // Save credentials to localStorage
+    const user = { fullName, email, password };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Account created successfully! You can now login.");
+    window.location.href = "login.html";
+  });
+}
+
+// === Handle Login ===
 const loginForm = document.getElementById("loginForm");
 if (loginForm) {
-  loginForm.addEventListener("submit", async (e) => {
+  loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = loginForm.querySelector('input[type="email"]').value.trim();
     const password = loginForm
       .querySelector('input[type="password"]')
       .value.trim();
 
-    try {
-      const res = await fetch("https://reqres.in/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+    // Get saved user from localStorage
+    const savedUser = JSON.parse(localStorage.getItem("user"));
 
-      if (res.ok) {
-        const data = await res.json();
-        alert(`Login successful! Token: ${data.token}`);
-        window.location.href = "dashboard.html";
-      } else {
-        alert(
-          "Login failed. Use email: eve.holt@reqres.in / password: cityslicka"
-        );
-      }
-    } catch (err) {
-      alert("Network error");
+    if (
+      savedUser &&
+      savedUser.email === email &&
+      savedUser.password === password
+    ) {
+      alert("Login successful!");
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Invalid credentials. Please sign up first or check your details.");
     }
   });
 }
 
-// Handle signup
-const signupForm = document.getElementById("signupForm");
-if (signupForm) {
-  signupForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = signupForm.querySelector('input[type="email"]').value.trim();
-    const password = signupForm
-      .querySelectorAll('input[type="password"]')[0]
-      .value.trim();
-
-    try {
-      const res = await fetch("https://reqres.in/api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        alert(`Account created! Token: ${data.token}`);
-        window.location.href = "login.html";
-      } else {
-        alert(
-          "Sign up failed. Try email: eve.holt@reqres.in / password: pistol"
-        );
-      }
-    } catch (err) {
-      alert("Network error");
-    }
-  });
-}
-
-// FORGOT PASSWORD
+// === Handle Forgot Password ===
 const forgotPasswordForm = document.getElementById("forgotPasswordForm");
 if (forgotPasswordForm) {
   forgotPasswordForm.addEventListener("submit", (e) => {
