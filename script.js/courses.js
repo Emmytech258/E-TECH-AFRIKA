@@ -3,7 +3,7 @@ const coursesContainer = document.getElementById('coursesContainer');
 
 async function loadCourses() {
   try {
-    const res = await fetch('https://fakestoreapi.com/products?limit=6');
+    const res = await fetch('https://fakestoreapi.com/products?limit=15');
     const courses = await res.json();
 
     coursesContainer.innerHTML = courses.map(course => `

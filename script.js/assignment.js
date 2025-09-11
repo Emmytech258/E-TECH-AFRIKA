@@ -1,22 +1,23 @@
-// script.js/assignments.js
-const assignmentsList = document.getElementById('assignmentsList');
-
-async function loadAssignments() {
-  try {
-    const res = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=6');
-    const assignments = await res.json();
-
-    assignmentsList.innerHTML = assignments.map(task => `
-      <li class="bg-white p-4 rounded-lg shadow flex justify-between items-center">
-        <span>${task.title}</span>
-        <span class="text-sm ${task.completed ? 'text-green-600' : 'text-orange-600'}">
-          ${task.completed ? 'Completed' : 'Pending'}
+// Fetch assignments (todos) from JSONPlaceholder
+fetch('https://jsonplaceholder.typicode.com/todos?_limit=10') // limit to 10 items for demo
+  .then(res => res.json())
+  .then(todos => {
+    const list = document.getElementById('assignmentsList');
+    list.innerHTML = todos.map(todo => `
+      <li class="p-4 flex justify-between items-center">
+        <div>
+          <p class="font-medium text-gray-700 capitalize">${todo.title}</p>
+          <p class="text-gray-500 text-sm">Due: Sept ${Math.floor(Math.random()*30)+1}, 2025</p>
+        </div>
+        <span class="text-xs px-2 py-1 rounded 
+          ${todo.completed ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+          ${todo.completed ? 'Completed' : 'Pending'}
         </span>
       </li>
     `).join('');
-  } catch (err) {
-    assignmentsList.innerHTML = `<p class="text-red-500">Failed to load assignments</p>`;
-  }
-}
-
-if (assignmentsList) loadAssignments();
+  })
+  .catch(err => {
+    console.error('Error fetching assignments:', err);
+    document.getElementById('assignmentsList').innerHTML =
+      '<li class="p-4 text-red-500">Failed to load assignments.</li>';
+  });

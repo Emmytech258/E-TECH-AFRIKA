@@ -9,7 +9,8 @@
   <body class="bg-gray-50">
     <div class="flex min-h-screen">
       <!-- Sidebar -->
-      <aside class="hidden md:flex w-64 bg-blue-800 text-white flex-col">
+      <aside class="hidden md:flex w-64 bg-blue-800 text-white flex-col ">
+    
         <div class="flex items-center space-x-3 p-6">
           <img
             src="./assets/E tech PNG.png"
@@ -75,19 +76,23 @@
       <!-- Main Content -->
       <main class="flex-1">
         <!-- Topbar -->
-        <div
-          class="flex justify-between items-center bg-white shadow px-6 py-4"
-        >
-          <h1 class="text-2xl font-bold text-blue-800">Dashboard</h1>
-          <div class="flex items-center space-x-4">
-            <span class="text-gray-700 font-medium">Hello, EMMANUEL</span>
-            <img
-              src="./assets/office photo.png"
-              alt="user"
-              class="h-10 w-10 rounded-full border"
-            />
-          </div>
-        </div>
+<div class="flex justify-between items-center bg-white shadow px-6 py-4">
+  <div class="flex items-center gap-3">
+    <button id="menuButton" class="md:hidden text-blue-800 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    <h1 class="text-2xl font-bold text-blue-800">Dashboard</h1>
+  </div>
+  <div class="flex items-center space-x-4">
+    <span class="text-gray-700 font-medium">Hello, EMMANUEL</span>
+    <img src="./assets/office photo.png" alt="user" class="h-10 w-10 rounded-full border"/>
+  </div>
+</div>
+
 
         <!-- Content -->
         <div class="p-8">
